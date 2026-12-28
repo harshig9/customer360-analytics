@@ -1,0 +1,6 @@
+Metric,Value
+Number of customers,5878.0
+Number of segments,5.0
+Silhouette score,0.1918
+Average membership confidence,0.8594
+Customers below 0.60 confidence,533.0
