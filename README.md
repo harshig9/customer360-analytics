@@ -1,6 +1,9 @@
 Customer360 Analytics
+
 Customer Segmentation & Revenue Intelligence
+
 Project Overview
+
 This project explores customer purchasing behaviour using transactional retail data to identify distinct customer segments and generate actionable business insights.
 The analysis combines exploratory data analysis, SQL-based business intelligence, RFM (Recency, Frequency, Monetary) analysis and unsupervised machine learning using Gaussian Mixture Models (GMM).
 The objective is to move beyond aggregate sales reporting and understand how customers differ in purchasing frequency, spending patterns and recency, enabling more targeted customer retention and engagement strategies.
@@ -94,4 +97,4 @@ Limitations
 •	GMM membership probabilities represent model-assigned component probabilities, not customer lifetime value or purchase probabilities.
 •	The selected segmentation is specific to the dataset and modelling choices.
 
-<img width="497" height="643" alt="image" src="https://github.com/user-attachments/assets/0e9ceb22-d642-4dbe-bdbf-522cffd47308" />
+<img width="497" height="643" alt="image" src="https://github.com/user-attachments/assets/d91c8c05-cfeb-4138-891b-497860ec6b24" />
