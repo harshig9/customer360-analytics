@@ -5,26 +5,46 @@ Customer Segmentation & Revenue Intelligence
 Project Overview
 
 This project explores customer purchasing behaviour using transactional retail data to identify distinct customer segments and generate actionable business insights.
+
 The analysis combines exploratory data analysis, SQL-based business intelligence, RFM (Recency, Frequency, Monetary) analysis and unsupervised machine learning using Gaussian Mixture Models (GMM).
+
 The objective is to move beyond aggregate sales reporting and understand how customers differ in purchasing frequency, spending patterns and recency, enabling more targeted customer retention and engagement strategies.
+
+
 Business Objectives
+
 •	Identify high-value, frequent and inactive customer groups.
+
 •	Understand customer purchasing patterns and revenue contribution.
+
 •	Evaluate customer concentration and repeat-purchase behaviour.
+
 •	Develop meaningful customer segments using unsupervised machine learning.
+
 •	Translate analytical findings into actionable business recommendations.
+
+
 Dataset
 Source: UCI Machine Learning Repository – Online Retail II
 https://archive.ics.uci.edu/dataset/502/online+retail+ii
 The dataset contains retail transactions from a UK-based online retailer across two consecutive years.
 Each transaction includes information such as invoice number, product description, quantity, transaction date, unit price, customer identifier and country.
 The analysis uses customer-identified transactions for customer segmentation.
+
+
 Tools & Technologies
+
 •	Python: pandas, NumPy
+
 •	Data Visualisation: Matplotlib, Seaborn
+
 •	SQL: SQLite, aggregations, CTEs, window functions
+
 •	Machine Learning: scikit-learn, Gaussian Mixture Models
+
 •	Environment: Jupyter Notebook
+
+
 Project Workflow
 1. Data Cleaning and Preparation
 •	Combined the two transaction periods.
@@ -66,35 +86,3 @@ Average membership confidence	0.8594
 Customers below 0.60 confidence	533
 
 The silhouette score indicates modest separation between clusters. Membership probabilities provide an additional measure of assignment certainty, but do not represent model accuracy or future purchase probabilities.
-Customer Segmentation Results
-Segment	Customer Share	Interpretation
-Lapsed Repeat Customers	17.32%	Previously repeat purchasers with long periods since their last purchase
-Lapsed One-Time Customers	27.61%	Customers with one recorded order and limited subsequent engagement
-Active Valuable Customers	34.54%	Relatively recent, frequent and higher-spending customers
-Active Occasional Customers	16.35%	Relatively recent customers with lower purchasing frequency
-VIP High-Value Customers	4.19%	A small group of exceptionally frequent and high-spending customers
-
-Key Business Insights
-•	Customer reactivation opportunity: Approximately 44.93% of customers belong to the two lapsed segments, highlighting the potential value of targeted reactivation and repeat-purchase initiatives.
-•	High-value customer concentration: The VIP segment accounts for only 4.19% of customers but has substantially higher average spending and purchase frequency than the other segments.
-•	Retention opportunity: Active Valuable Customers form the largest segment, representing 34.54% of customers. Retaining this group could support sustained revenue generation.
-•	First-to-second-purchase conversion: Lapsed One-Time Customers represent the largest individual segment, suggesting an opportunity to improve the conversion of first-time buyers into repeat customers.
-Business Recommendations
-Customer Segment	Suggested Strategy
-Lapsed Repeat Customers	Personalised win-back campaigns and product reminders
-Lapsed One-Time Customers	First-to-second-purchase incentives and customer feedback initiatives
-Active Valuable Customers	Loyalty programmes, cross-selling and personalised recommendations
-Active Occasional Customers	Purchase-frequency incentives and relevant product recommendations
-VIP High-Value Customers	Priority service, personalised account management and VIP retention programmes
-
-These recommendations are hypotheses derived from observed purchasing behaviour and would require campaign testing to establish their effectiveness.
-Limitations
-•	The dataset represents historical transactions and may not reflect current customer behaviour.
-•	The analysis excludes transactions without customer identifiers from customer-level segmentation.
-•	Cancelled and non-positive transactions are excluded from the positive-sales analysis; therefore, Monetary represents positive-sales revenue rather than net accounting revenue.
-•	RFM features capture historical purchasing behaviour and do not directly predict future purchases.
-•	The silhouette score indicates that some overlap exists between the resulting customer segments.
-•	GMM membership probabilities represent model-assigned component probabilities, not customer lifetime value or purchase probabilities.
-•	The selected segmentation is specific to the dataset and modelling choices.
-
-<img width="497" height="643" alt="image" src="https://github.com/user-attachments/assets/d91c8c05-cfeb-4138-891b-497860ec6b24" />
