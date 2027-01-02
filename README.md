@@ -1,88 +1,109 @@
-Customer360 Analytics
+# Customer360 Analytics
+### Customer Segmentation & Revenue Intelligence
 
-Customer Segmentation & Revenue Intelligence
+## Project Overview
 
-Project Overview
+This project analyses customer purchasing behaviour using transactional retail data to identify distinct customer segments and uncover actionable business insights.
 
-This project explores customer purchasing behaviour using transactional retail data to identify distinct customer segments and generate actionable business insights.
+The analysis combines exploratory data analysis (EDA), SQL-based business intelligence, Recency-Frequency-Monetary (RFM) analysis and unsupervised machine learning using Gaussian Mixture Models (GMM).
 
-The analysis combines exploratory data analysis, SQL-based business intelligence, RFM (Recency, Frequency, Monetary) analysis and unsupervised machine learning using Gaussian Mixture Models (GMM).
+The objective is to move beyond aggregate sales reporting to understand differences in customer recency, purchasing frequency and spending patterns, enabling more targeted customer retention and engagement strategies.
 
-The objective is to move beyond aggregate sales reporting and understand how customers differ in purchasing frequency, spending patterns and recency, enabling more targeted customer retention and engagement strategies.
+## Business Objectives
 
+- Identify high-value, frequent and inactive customer segments.
+- Understand customer purchasing patterns and revenue contribution.
+- Evaluate customer concentration and repeat-purchase behaviour.
+- Develop meaningful customer segments using unsupervised machine learning.
+- Translate analytical findings into actionable business recommendations.
 
-Business Objectives
+## Dataset
 
-•	Identify high-value, frequent and inactive customer groups.
+**Source:** [UCI Machine Learning Repository – Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
 
-•	Understand customer purchasing patterns and revenue contribution.
+The dataset contains transactional records from a UK-based online retailer across two consecutive years. Each transaction includes information such as invoice number, product description, quantity, transaction date, unit price, customer identifier and country.
 
-•	Evaluate customer concentration and repeat-purchase behaviour.
+The analysis uses customer-identified transactions for customer-level segmentation.
 
-•	Develop meaningful customer segments using unsupervised machine learning.
+## Tools & Technologies
 
-•	Translate analytical findings into actionable business recommendations.
+- **Python:** Pandas, NumPy
+- **Data Visualisation:** Matplotlib, Seaborn
+- **SQL:** SQLite, aggregations, CTEs and window functions
+- **Machine Learning:** Scikit-learn, Gaussian Mixture Models
+- **Environment:** Jupyter Notebook
 
+## Project Workflow
 
-Dataset
-Source: UCI Machine Learning Repository – Online Retail II
-https://archive.ics.uci.edu/dataset/502/online+retail+ii
-The dataset contains retail transactions from a UK-based online retailer across two consecutive years.
-Each transaction includes information such as invoice number, product description, quantity, transaction date, unit price, customer identifier and country.
-The analysis uses customer-identified transactions for customer segmentation.
+### 1. Data Cleaning and Preparation
 
+- Combined the two transaction periods.
+- Standardised column names and data types.
+- Removed duplicate records.
+- Identified cancelled invoices.
+- Excluded cancelled transactions and records with non-positive quantities or prices from the positive-sales analysis.
+- Excluded transactions without customer identifiers from customer-level segmentation.
+- Calculated transaction revenue as quantity multiplied by unit price.
 
-Tools & Technologies
+### 2. Exploratory Data Analysis
 
-•	Python: pandas, NumPy
+Explored transaction volumes, revenue distributions, customer purchasing patterns, product performance and geographic revenue contribution.
 
-•	Data Visualisation: Matplotlib, Seaborn
+### 3. SQL-Based Business Analysis
 
-•	SQL: SQLite, aggregations, CTEs, window functions
-
-•	Machine Learning: scikit-learn, Gaussian Mixture Models
-
-•	Environment: Jupyter Notebook
-
-
-Project Workflow
-1. Data Cleaning and Preparation
-•	Combined the two transaction periods.
-•	Standardised column names and data types.
-•	Removed duplicate records.
-•	Identified cancelled invoices.
-•	Excluded cancelled transactions and records with non-positive quantity or price from the positive-sales analysis.
-•	Excluded transactions without customer identifiers from customer-level segmentation.
-•	Calculated transaction revenue as quantity multiplied by unit price.
-2. Exploratory Data Analysis
-Explored transaction volumes, revenue distributions, customer purchasing patterns and product and geographic performance.
-3. SQL-Based Business Analysis
 Used SQLite to perform eight business analyses:
-•	Monthly revenue and order trends.
-•	Top customers by revenue.
-•	Top-selling products.
-•	Revenue contribution by country.
-•	Average order value.
-•	Repeat versus one-time customer analysis.
-•	Customer revenue ranking using window functions.
-•	Month-over-month revenue growth using CTEs and LAG().
-4. RFM Feature Engineering
-Constructed customer-level features:
-•	Recency: Days since the customer’s most recent purchase, measured relative to the latest transaction date in the dataset.
-•	Frequency: Number of distinct invoices associated with the customer.
-•	Monetary: Total positive-sales revenue generated by the customer.
-The resulting customer-level dataset contained 5,878 unique customers.
-5. Customer Segmentation Using Gaussian Mixture Models
-Applied log transformation to the RFM variables to reduce skewness, followed by standardisation.
-Evaluated Gaussian Mixture Models with 2–10 components using AIC and BIC. Compared candidate segmentation solutions using silhouette scores and business interpretability.
-The five-component model was selected as a more parsimonious and interpretable solution, despite higher BIC than the more complex alternatives.
 
-6. Model Evaluation
-Metric	Result
-Customers analysed	5,878
-Selected components	5
-Silhouette score	0.1918
-Average membership confidence	0.8594
-Customers below 0.60 confidence	533
+- Monthly revenue and order trends.
+- Top customers by revenue.
+- Top-selling products.
+- Revenue contribution by country.
+- Average order value.
+- Repeat versus one-time customer analysis.
+- Customer revenue ranking using window functions.
+- Month-over-month revenue growth using CTEs and `LAG()`.
 
-The silhouette score indicates modest separation between clusters. Membership probabilities provide an additional measure of assignment certainty, but do not represent model accuracy or future purchase probabilities.
+### 4. RFM Feature Engineering
+
+Constructed customer-level features using the RFM framework:
+
+- **Recency:** Days since the customer's most recent purchase, measured relative to the latest transaction date in the dataset.
+- **Frequency:** Number of distinct invoices associated with the customer.
+- **Monetary:** Total positive-sales revenue generated by the customer.
+
+The resulting customer-level dataset contained **5,878 unique customers**.
+
+### 5. Customer Segmentation Using Gaussian Mixture Models
+
+- Applied log transformations to RFM variables to reduce skewness.
+- Standardised the transformed features.
+- Evaluated Gaussian Mixture Models with 2–10 components using Akaike Information Criterion (AIC) and Bayesian Information Criterion (BIC).
+- Compared candidate segmentation solutions using silhouette scores and business interpretability.
+- Selected a five-component model as a more parsimonious and interpretable solution, despite its higher BIC relative to more complex alternatives.
+
+### 6. Model Evaluation
+
+| Metric | Result |
+|---|---:|
+| Customers analysed | 5,878 |
+| Selected components | 5 |
+| Silhouette score | 0.1918 |
+| Average membership confidence | 0.8594 |
+| Customers below 0.60 confidence | 533 |
+
+The silhouette score indicates modest separation between clusters. Membership probabilities provide an additional measure of assignment certainty but do not represent model accuracy or future purchase probabilities.
+
+## Key Takeaways
+
+The analysis provides a framework for identifying differences in customer value, purchasing frequency and engagement recency. These segments can support more focused retention strategies, customer engagement initiatives and revenue intelligence.
+
+## Limitations
+
+- The analysis is based on historical transactional data and does not establish causal relationships.
+- The dataset represents one UK-based online retailer and may not generalise to other retail businesses.
+- The selected segmentation model provides useful customer groupings, but the modest silhouette score indicates some overlap between clusters.
+
+
+
+## Disclaimer
+
+This project was developed for educational and portfolio purposes using publicly available data from the UCI Machine Learning Repository.
